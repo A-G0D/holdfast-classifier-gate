@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Holdfast · Release audit</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <strong><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M0 0h7v11h14V0h7v28h-7V17H7v11H0z"/><path fill="#84e5bd" d="M11 0h6v7h-6zm0 21h6v7h-6z"/></svg>Holdfast</strong>
+  <span>Model release audit</span><small>LOCAL SESSION</small>
+</div></header>
+<main class="wrap">
+  <div class="title"><div><small>UCI OPTDIGITS &nbsp; / &nbsp; POLICY V1</small>
+  <h1>Digit recognition</h1></div>
+  <div class="actions">
+    <select id="example" aria-label="Run example">
+      <option value="9">Example · 9 prototypes</option>
+      <option value="1">Example · 1 prototype</option>
+      <option value="32">Example · 32 prototypes</option>
+      <option value="" disabled>Uploaded archive</option>
+    </select>
+    <input hidden type="file" id="file" accept=".zip">
+    <button class="primary" id="upload">↑ Import ZIP</button>
+  </div></div>
+  <p id="status" role="status"></p>
+  <div id="report" hidden>
+    <section id="decision">
+      <div><small id="label"></small><h2 id="verdict"></h2><span id="reason"></span></div>
+      <div class="actions"><button id="retry">Run again</button><button id="save">Download JSON ↓</button></div>
+    </section>
+    <div id="metrics"></div>
+    <nav aria-label="Report sections">
+      <button data-panel="recall" aria-pressed="true">Class recall</button>
+      <button data-panel="changes" aria-pressed="false">Changes</button>
+      <button data-panel="timing" aria-pressed="false">Latency</button>
+      <button data-panel="lineage" aria-pressed="false">Provenance</button>
+    </nav>
+    <section id="panel"></section>
+  </div>
+  <footer>Writer-independent test set · 1,797 digits &nbsp; / &nbsp; E. Alpaydin &amp; C. Kaynak, UCI (1998) · CC BY 4.0</footer>
+</main>
+</body>
+</html>
